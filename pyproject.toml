@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aircraft-log-cleaner"
+version = "0.1.0"
+description = "Normalises aviation tech-log shorthand with a noisy channel and a Kneser-Ney language model."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "aircraft-log-cleaner contributors" }]
+keywords = ["natural-language-processing", "noisy-channel", "kneser-ney", "text-normalization"]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100"]
+
+[project.scripts]
+aircraft-log-cleaner = "aircraft_log_cleaner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aircraft_log_cleaner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
